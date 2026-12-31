@@ -17,10 +17,10 @@ Run `codex login status` to check if Codex is already authenticated with OpenAI.
 
 Only if provider is `openrouter`.
 
-If no OpenRouter API key is configured (check `OPENROUTER_API_KEY` env var and `node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" get openrouter_api_key`), run OAuth login — it writes the key to the plugin config automatically:
+If no OpenRouter API key is configured (check `OPENROUTER_API_KEY` env var and `CLAUDE_PLUGIN_DATA="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" get openrouter_api_key`), run OAuth login — it writes the key to the plugin config automatically:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs"
+CLAUDE_PLUGIN_DATA="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs"
 ```
 
 ## Step 3: Model
@@ -55,7 +55,7 @@ The final model value stored is `<model slug><variant suffix>` (e.g. `~openai/gp
 Persist the answers in one call. Pass only the fields you collected — omit `model` and `effort` for the `openai` path:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" set \
+CLAUDE_PLUGIN_DATA="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" set \
   provider=<provider> \
   model=<final-model-slug> \
   effort=<effort>
