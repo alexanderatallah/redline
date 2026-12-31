@@ -23,7 +23,7 @@ For `last N commits`, use `--base HEAD~N` so Codex reviews the cumulative diff o
 Invoke the wrapper script with the diff flag — it reads the user's provider/model/effort/api-key from the plugin config and builds the correct `codex exec` command:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/exec.mjs" review <diff-flag>
+CLAUDE_PLUGIN_DATA="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/scripts/exec.mjs" review <diff-flag>
 ```
 
 When the review completes, act as a devil's advocate:

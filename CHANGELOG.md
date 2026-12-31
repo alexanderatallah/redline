@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Saved config is found at runtime** — `/redline:review`, `/redline:adversarial`, `/redline:rescue`, and `/redline:setup` now pass `CLAUDE_PLUGIN_DATA` to the scripts. Previously it could be unset in the Bash environment, so saved settings were silently ignored and `config.mjs set` failed.
+
 ## 0.6.1
 
 - **Default review model bumped to `~openai/gpt-latest`** — floating slug that tracks OpenAI's latest on OpenRouter, so new setups don't pin to a specific generation. Updated in `exec.mjs` defaults, `plugin.json` userConfig, `/redline:setup` Step 3, and README.
